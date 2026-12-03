@@ -1,0 +1,24 @@
+SHELL     := cmd.exe
+CC        := gcc
+CFLAGS    := -Wall -Wextra -O2
+CINCLUDES := -Iinclude
+TARGET    := test.exe
+
+all: build run
+
+build: obj/test.o obj/matrix.o
+	$(CC) obj/test.o obj/matrix.o -o $(TARGET)
+
+obj/test.o:
+	mkdir obj
+	$(CC) $(CFLAGS) $(CINCLUDES) -c test.c -o obj/test.o
+
+obj/matrix.o:
+	$(CC) $(CFLAGS) $(CINCLUDES) -c src/matrix.c -o obj/matrix.o
+
+run:
+	$(TARGET)
+
+clean:
+	if exist obj rmdir /S /Q obj
+	if exist $(TARGET) del /Q $(TARGET)
